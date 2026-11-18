@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 //Controller 어노테이션과 url매핑을 통해 사용자의 요청이 메서드로 분기처리
 @Controller
 @RequestMapping("/member")
-public class MemberController {
+public class MemberMvcController {
 //    case1. 서버가 사용자에게 text데이터 return
     @GetMapping("/text-data")
 //    data(text, json)를 리턴할때에는 responsebody 사용.responsebody생략되면 html 화면을 return

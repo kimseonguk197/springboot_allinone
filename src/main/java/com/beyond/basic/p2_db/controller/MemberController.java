@@ -1,6 +1,5 @@
 package com.beyond.basic.p2_db.controller;
 
-import com.beyond.basic.p2_db.domain.Member;
 import com.beyond.basic.p2_db.dto.MemberReqDto;
 import com.beyond.basic.p2_db.dto.MemberResDto;
 import com.beyond.basic.p2_db.service.MemberService;
@@ -31,7 +30,7 @@ public class MemberController {
             return ResponseEntity
                     .status(HttpStatus.CREATED)
 //                    .header("Content-Type", "text/plain")
-                    .body("OK1");
+                    .body("OK");
         }catch (IllegalAccessError e){
             return ResponseEntity
                     .status(HttpStatus.BAD_REQUEST)

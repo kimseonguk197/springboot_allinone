@@ -20,13 +20,9 @@ public class Member {
     private String name;
     @Column(nullable = false, length = 20, unique = true)
     private String email;
-//    @Builder.Default
-//    private LocalDateTime created_Time= LocalDateTime.now();
-    @CreationTimestamp
-    private LocalDateTime created_Time;
+    @Builder.Default
+    private LocalDateTime created_Time= LocalDateTime.now();
+//    @CreationTimestamp
+//    private LocalDateTime created_Time;
 
-//    public Member(String name, String email) {
-//        this.name = name;
-//        this.email = email;
-//    }
 }

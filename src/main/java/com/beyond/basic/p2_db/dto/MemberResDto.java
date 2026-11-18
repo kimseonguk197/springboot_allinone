@@ -12,7 +12,6 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class MemberResDto {
-    private Long id;
     private String name;
     private String email;
     private LocalDateTime createdTime ;

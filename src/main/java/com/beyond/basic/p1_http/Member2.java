@@ -14,3 +14,11 @@ public class Member2 {
     private String email;
     private List<Score> scores;
 }
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
+class Score {
+    private String subject;
+    private int point;
+}

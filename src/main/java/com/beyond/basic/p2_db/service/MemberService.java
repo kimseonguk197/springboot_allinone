@@ -23,10 +23,11 @@ public class MemberService {
 //    의존성주입(DI)방법2. 생성자주입방식(가장많이 사용)
 
 //    의존성주입방법3. 클래스 상단에 @RequiredArgsConstructor 사용
+//    private final MemberJdbcRepository memberRepository;
     private final MemberJpaRepository memberRepository;
 
     @Autowired
-    public MemberService(MemberJpaRepository memberRepository) {
+    public MemberService(MemberJpaRepository memberRepository){
         this.memberRepository = memberRepository;
     }
 
@@ -46,7 +47,6 @@ public class MemberService {
 //        MemberRepository memberRepository = new MemberRepository();
         Member member =  memberRepository.findByEmail(email).orElseThrow(()->new EntityNotFoundException("없는 회원입니다"));
         MemberResDto dto = MemberResDto.builder()
-                .id(member.getId())
                 .name(member.getName())
                 .email(member.getEmail()).createdTime (member.getCreated_Time())
                 .build();
@@ -56,7 +56,6 @@ public class MemberService {
     public MemberResDto findById(Long id) throws EntityNotFoundException{
         Member member =  memberRepository.findById(id).orElseThrow(()->new EntityNotFoundException("없는 회원입니다"));
         MemberResDto dto = MemberResDto.builder()
-                .id(member.getId())
                 .name(member.getName())
                 .email(member.getEmail()).createdTime (member.getCreated_Time())
                 .build();
