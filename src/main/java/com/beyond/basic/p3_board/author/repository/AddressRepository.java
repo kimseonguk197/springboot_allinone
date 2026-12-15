@@ -8,9 +8,9 @@ import org.springframework.data.jpa.repository.Query;
 import java.util.List;
 
 public interface AddressRepository extends JpaRepository<Address, Long> {
-    @Query("select a from Address a inner join fetch a.author")
-    List<Address> findAllFetchJoin();
-
-    @EntityGraph(attributePaths = {"author"})
-    List<Address> findAll();
+//    @Query("select a from Address a inner join fetch a.author")
+//    List<Address> findAllFetchJoin();
+//
+//    @EntityGraph(attributePaths = {"author"})
+//    List<Address> findAll();
 }
