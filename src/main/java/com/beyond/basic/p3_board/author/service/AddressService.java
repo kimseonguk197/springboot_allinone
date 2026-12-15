@@ -20,13 +20,15 @@ public class AddressService {
 
     @Transactional(readOnly = true)
     public List<AddressListDto> findAll(){
-//         List<Address> addressList =  addressRepository.findAll();
-        List<Address> addressList =  addressRepository.findAllFetchJoin();
+         List<Address> addressList =  addressRepository.findAll();
+//        List<Address> addressList =  addressRepository.findAllFetchJoin();
          List<AddressListDto> addressListDtos = new ArrayList<>();
          for (Address a : addressList){
-             AddressListDto addressListDto = AddressListDto.builder().city(a.getCity())
+             AddressListDto addressListDto = AddressListDto.builder()
+                     .id(a.getId())
+                     .city(a.getCity())
                      .street(a.getStreet()).zipcode(a.getZipCode())
-                     .authorEmail(a.getAuthor().getEmail())
+//                     .authorEmail(a.getAuthor().getEmail())
                      .build();
              addressListDtos.add(addressListDto);
          }
