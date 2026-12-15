@@ -1,6 +1,6 @@
 package com.beyond.basic.p3_board.author.domain;
 
-import com.beyond.basic.p3_board.common.domain.BaseTimeEntity;
+import com.beyond.basic.p3_board.common.domain.BaseEntity;
 import com.beyond.basic.p3_board.post.domain.AuthorPost;
 import com.beyond.basic.p3_board.post.domain.Post;
 import jakarta.persistence.*;
@@ -14,12 +14,7 @@ import java.util.List;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
 @Builder
-public class Author extends BaseTimeEntity {
-    @Id //pk설정
-//    identity : auto_increment설정. auto:id생성전략을 jpa에게 자동설정하도록 위임.
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    Long -> bigint, String -> varchar
-    private Long id;
+public class Author extends BaseEntity {
 //    변수명이 컬럼명으로 그대로 생성. camelcase는 언더스코어로 변경. 예)nickName -> nick_name
     private String name;
 //    길이(varchar50, 디폴트-varchar255), 제약조건(unique, not null) 설정

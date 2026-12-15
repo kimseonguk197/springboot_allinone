@@ -1,5 +1,6 @@
 package com.beyond.basic.p2_db.controller;
 
+import com.beyond.basic.p2_db.dto.ErrorDto;
 import com.beyond.basic.p2_db.dto.MemberReqDto;
 import com.beyond.basic.p2_db.dto.MemberResDto;
 import com.beyond.basic.p2_db.service.MemberService;
@@ -34,7 +35,7 @@ public class MemberController {
         }catch (IllegalAccessError e){
             return ResponseEntity
                     .status(HttpStatus.BAD_REQUEST)
-                    .body(null);
+                    .body(ErrorDto.builder().error_message(e.getMessage()).build());
         }
     }
 
@@ -50,7 +51,7 @@ public class MemberController {
 //            404번 상태코드 응답
             return ResponseEntity
                     .status(HttpStatus.NOT_FOUND)
-                    .body(null);
+                    .body(ErrorDto.builder().error_message(e.getMessage()).build());
         }
     }
 

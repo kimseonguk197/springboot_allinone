@@ -45,16 +45,6 @@ public class CommonExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(dto);
     }
 
-
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<?> exception(Exception e){
-        e.printStackTrace();
-        CommonErrorDto dto = CommonErrorDto.builder()
-                .status_code(500)
-                .error_message(e.getMessage())
-                .build();
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(dto);
-    }
     @ExceptionHandler(AuthorizationDeniedException.class)
     public ResponseEntity<?> authorizedException(AuthorizationDeniedException e){
         e.printStackTrace();
@@ -65,6 +55,16 @@ public class CommonExceptionHandler {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(dto);
     }
 
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<?> exception(Exception e){
+        e.printStackTrace();
+        CommonErrorDto dto = CommonErrorDto.builder()
+                .status_code(500)
+                .error_message(e.getMessage())
+                .build();
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(dto);
+    }
 
 
 }

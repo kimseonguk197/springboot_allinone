@@ -6,6 +6,7 @@ import com.beyond.basic.p3_board.common.sse.SseAlarmService;
 import com.beyond.basic.p3_board.post.domain.AuthorPost;
 import com.beyond.basic.p3_board.post.domain.Post;
 import com.beyond.basic.p3_board.post.dtos.*;
+import com.beyond.basic.p3_board.post.repository.AuthorPostRepository;
 import com.beyond.basic.p3_board.post.repository.PostRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -33,12 +34,14 @@ import java.util.List;
 public class PostService {
     private final PostRepository postRepository;
     private final AuthorRepository authorRepository;
+    private final AuthorPostRepository authorPostRepository;
 
     private final SseAlarmService sseAlarmService;
     @Autowired
-    public PostService(PostRepository postRepository, AuthorRepository authorRepository, SseAlarmService sseAlarmService) {
+    public PostService(PostRepository postRepository, AuthorRepository authorRepository, AuthorPostRepository authorPostRepository, SseAlarmService sseAlarmService) {
         this.postRepository = postRepository;
         this.authorRepository = authorRepository;
+        this.authorPostRepository = authorPostRepository;
         this.sseAlarmService = sseAlarmService;
     }
 
@@ -67,11 +70,13 @@ public class PostService {
         Post post = postRepository.findById(dto.getPostId()).orElseThrow(()->new EntityNotFoundException("email is not found"));
         post.updateContents(dto.getContents());
         Author author = authorRepository.findByEmail(dto.getAuthorEmail()).orElseThrow(()->new EntityNotFoundException("email is not found"));
-        AuthorPost authorPost = AuthorPost.builder()
-                .author(author)
-                .post(post)
-                .build();
-        post.getAuthorPostList().add(authorPost);
+        if (authorPostRepository.findByPostAndAuthor(post, author).isEmpty()) {
+            AuthorPost authorPost = AuthorPost.builder()
+                    .post(post)
+                    .author(author)
+                    .build();
+            authorPostRepository.save(authorPost);
+        }
     }
 
 

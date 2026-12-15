@@ -16,4 +16,5 @@ public class AuthorDetailDto {
     private String email;
     private int postCount;
     private String password;
+//    private String address;
 }

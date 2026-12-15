@@ -1,7 +1,6 @@
 package com.beyond.basic.p3_board.post.domain;
 
-import com.beyond.basic.p3_board.author.domain.Author;
-import com.beyond.basic.p3_board.common.domain.BaseTimeEntity;
+import com.beyond.basic.p3_board.common.domain.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -14,10 +13,7 @@ import java.util.List;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
 @Builder
-public class Post extends BaseTimeEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class Post extends BaseEntity {
     @Column(nullable = false)
     private String title;
     private String category;

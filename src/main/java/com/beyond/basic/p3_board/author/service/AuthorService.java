@@ -63,11 +63,7 @@ public class AuthorService {
                 .build();
 ////        cascade persist를 활용한 예시
 //        author.getPostList().add(Post.builder().title("안녕하세요").author(author).build());
-        authorRepository.save(author);
-//        인위적인 예외 코드를 통한 트랜잭션 보장 여부 확인
-//        if(author.getName().equals("hongildong")){
-//            throw new IllegalArgumentException("test");
-//        }
+        Author saveAuthor = authorRepository.save(author);
         Address address = Address.builder()
                 .city(dto.getAddress().getCity())
                 .street(dto.getAddress().getStreet())
@@ -75,7 +71,6 @@ public class AuthorService {
                 .author(author)
                 .build();
         addressRepository.save(address);
-
 
 ////       파일을 업로드를 위한 저장 객체 구성
 //        if(profileImage != null) {

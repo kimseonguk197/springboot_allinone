@@ -18,4 +18,6 @@ public class MemberReqDto {
     @Size(min = 8, message = "이름의 길이가 너무 짧습니다.")
     private String name;
     private String email;
+
+    private String address;
 }

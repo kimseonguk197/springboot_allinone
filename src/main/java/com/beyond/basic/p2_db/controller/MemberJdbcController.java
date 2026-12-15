@@ -48,8 +48,8 @@ public class MemberJdbcController {
                 String name = rs.getString("name");
                 String email = rs.getString("email");
                 LocalDateTime createdTime = rs.getTimestamp("created_time").toLocalDateTime();
-                member = new Member(name, email, createdTime);
-//                member = Member.builder().name(name).email(email).created_Time(createdTime).build();
+//                member = new Member(name, email, createdTime);
+                member = Member.builder().name(name).email(email).created_Time(createdTime).build();
                 System.out.println("db 조회 완료");
             }
         } catch (SQLException e) {
