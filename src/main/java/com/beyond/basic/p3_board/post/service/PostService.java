@@ -70,13 +70,30 @@ public class PostService {
         Post post = postRepository.findById(dto.getPostId()).orElseThrow(()->new EntityNotFoundException("email is not found"));
         post.updateContents(dto.getContents());
         Author author = authorRepository.findByEmail(dto.getAuthorEmail()).orElseThrow(()->new EntityNotFoundException("email is not found"));
-        if (authorPostRepository.findByPostAndAuthor(post, author).isEmpty()) {
+
+        List<AuthorPost> authorPostList = authorPostRepository.findByPostId(dto.getPostId());
+        boolean authorIsInPost = false;
+        for (AuthorPost ap : authorPostList){
+            if(ap.getAuthor().getId().equals(author.getId())){
+                authorIsInPost = true;
+                break;
+            }
+        }
+        if(!authorIsInPost){
             AuthorPost authorPost = AuthorPost.builder()
                     .post(post)
                     .author(author)
                     .build();
             authorPostRepository.save(authorPost);
         }
+
+//        if (authorPostRepository.findByPostAndAuthor(post, author).isEmpty()) {
+//            AuthorPost authorPost = AuthorPost.builder()
+//                    .post(post)
+//                    .author(author)
+//                    .build();
+//            authorPostRepository.save(authorPost);
+//        }
     }
 
 

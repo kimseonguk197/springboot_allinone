@@ -16,8 +16,8 @@ public class Address {
     private String street;
     private String zipCode;
 
-    @OneToOne(fetch = FetchType.LAZY)
-//    @OneToOne
+//    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne
 //    @JoinColumn(name = "author_id", unique = true ,foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT), nullable = false)
     private Author author;
 
