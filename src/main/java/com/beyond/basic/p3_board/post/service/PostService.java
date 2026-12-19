@@ -53,8 +53,10 @@ public class PostService {
                 .contents(dto.getContents())
                 .build();
         AuthorPost authorPost = AuthorPost.builder()
-                .author(author)
-                .post(post)
+                .authorId(author.getId())
+                .postId(post.getId())
+//                .author(author)
+//                .post(post)
                 .build();
         post.getAuthorPostList().add(authorPost);
         postRepository.save(post);
@@ -74,15 +76,15 @@ public class PostService {
         List<AuthorPost> authorPostList = authorPostRepository.findByPostId(dto.getPostId());
         boolean authorIsInPost = false;
         for (AuthorPost ap : authorPostList){
-            if(ap.getAuthor().getId().equals(author.getId())){
+            if(ap.getAuthorId().equals(author.getId())){
                 authorIsInPost = true;
                 break;
             }
         }
         if(!authorIsInPost){
             AuthorPost authorPost = AuthorPost.builder()
-                    .post(post)
-                    .author(author)
+                    .postId(dto.getPostId())
+                    .authorId(author.getId())
                     .build();
             authorPostRepository.save(authorPost);
         }
@@ -100,9 +102,14 @@ public class PostService {
     public PostDetailDto findById(Long id){
         Post post = postRepository.findById(id).orElseThrow(()->new EntityNotFoundException("entity is not found"));
         List<String> emailList = new ArrayList<>();
-        for (AuthorPost authorPost : post.getAuthorPostList()){
-            emailList.add(authorPost.getAuthor().getEmail());
+        List<AuthorPost> authorPostList = authorPostRepository.findByPostId(id);
+        for (AuthorPost authorPost : authorPostList){
+            Author author = authorRepository.findById(authorPost.getAuthorId()).orElseThrow(()->new EntityNotFoundException("entity is not found"));
+            emailList.add(author.getEmail());
         }
+//        for (AuthorPost authorPost : post.getAuthorPostList()){
+//            emailList.add(authorPost.getAuthor().getEmail());
+//        }
         PostDetailDto postDetailDto = PostDetailDto.builder()
                 .id(post.getId())
                 .title(post.getTitle())

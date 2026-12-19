@@ -11,8 +11,11 @@ import lombok.*;
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
 @Builder
 public class AuthorPost extends BaseEntity {
-    @ManyToOne(fetch = FetchType.LAZY)
-    private Post post;
-    @ManyToOne(fetch = FetchType.LAZY)
-    private Author author;
+
+    private Long postId;
+    private Long authorId;
+//    @ManyToOne(fetch = FetchType.LAZY)
+//    private Post post;
+//    @ManyToOne(fetch = FetchType.LAZY)
+//    private Author author;
 }
