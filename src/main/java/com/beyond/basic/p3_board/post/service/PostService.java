@@ -58,9 +58,10 @@ public class PostService {
 //                .author(author)
 //                .post(post)
                 .build();
-        post.getAuthorPostList().add(authorPost);
-        postRepository.save(post);
 
+//        post.getAuthorPostList().add(authorPost);
+        postRepository.save(post);
+        authorPostRepository.save(authorPost);
 
 //        주문성공시 admin 유저에게 알림메시지 전송
         String message = post.getId() + "게시글이 등록 되었습니다.";
@@ -88,7 +89,6 @@ public class PostService {
                     .build();
             authorPostRepository.save(authorPost);
         }
-
 //        if (authorPostRepository.findByPostAndAuthor(post, author).isEmpty()) {
 //            AuthorPost authorPost = AuthorPost.builder()
 //                    .post(post)
