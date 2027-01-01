@@ -24,9 +24,9 @@ public class Post extends BaseEntity {
 
     private String imagePath;
 
-    @OneToMany(mappedBy = "post", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST, orphanRemoval = true)
-    @Builder.Default
-    private List<AuthorPost> authorPostList = new ArrayList<>();
+//    @OneToMany(mappedBy = "post", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST, orphanRemoval = true)
+//    @Builder.Default
+//    private List<AuthorPost> authorPostList = new ArrayList<>();
 
     public void updateContents(String contents){
         this.contents = contents;

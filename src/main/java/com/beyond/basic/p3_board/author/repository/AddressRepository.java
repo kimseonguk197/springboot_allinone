@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface AddressRepository extends JpaRepository<Address, Long> {
 //    @Query("select a from Address a inner join fetch a.author")
-//    List<Address> findAllFetchJoin();
+//    List<Address> findAll();
 //
 //    @EntityGraph(attributePaths = {"author"})
 //    List<Address> findAll();

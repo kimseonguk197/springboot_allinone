@@ -30,8 +30,8 @@ public class Author extends BaseEntity {
     private Role role = Role.USER;
 //    private Role role;
 
-    @OneToOne(mappedBy = "author", fetch = FetchType.LAZY, cascade = CascadeType.REMOVE, orphanRemoval = true)
-    private Address address;
+//    @OneToOne(mappedBy = "author", fetch = FetchType.LAZY, cascade = CascadeType.REMOVE, orphanRemoval = true)
+//    private Address address;
 
 
 //    @OneToOne(mappedBy = "author", fetch = FetchType.LAZY, cascade = CascadeType.ALL)

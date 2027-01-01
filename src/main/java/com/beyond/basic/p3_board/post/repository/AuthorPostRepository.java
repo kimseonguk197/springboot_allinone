@@ -12,5 +12,5 @@ public interface AuthorPostRepository  extends JpaRepository<AuthorPost, Long> {
 
     List<AuthorPost> findByPostId(Long postId);
 
-    Optional<AuthorPost> findByPostAndAuthor(Post post, Author author);
+//    Optional<AuthorPost> findByPostAndAuthor(Post post, Author author);
 }

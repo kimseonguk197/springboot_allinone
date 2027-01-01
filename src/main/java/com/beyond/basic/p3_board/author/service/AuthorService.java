@@ -134,19 +134,11 @@ public class AuthorService {
     }
 
     public Author login(AuthorLoginDto dto){
-        Optional<Author> opt_author = authorRepository.findByEmail(dto.getEmail());
-        boolean check = true;
-        if(!opt_author.isPresent()){
-            check=false;
-        }else {
-            if(!passwordEncoder.matches(dto.getPassword(), opt_author.get().getPassword())){
-                check =false;
-            }
+        Author author = authorRepository.findByEmail(dto.getEmail()).orElseThrow(()-> new IllegalArgumentException("email이 존재하지 않습니다."));
+        if(!passwordEncoder.matches(dto.getPassword(), author.getPassword())){
+            throw new IllegalArgumentException("password가 일치하지 않습니다.");
         }
-        if(!check){
-            throw new IllegalArgumentException("email 또는 비밀번호가 일치하지 않습니다.");
-        }
-        return opt_author.get();
+        return author;
     }
 
 
